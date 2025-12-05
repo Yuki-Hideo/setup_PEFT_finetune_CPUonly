@@ -58,7 +58,7 @@ dtype = torch.float32  # CPU では float32 が必須
 print("\nモデルをロード中... (初回は数分かかります)")
 try:
     # Gemma-3-270m: 270M の超軽量モデル（GGUF 変換向け）
-    model_name = "google/gemma-3-270m-it"
+    model_name = "unsloth/gemma-3-270m-it"
     
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     model = AutoModelForCausalLM.from_pretrained(
@@ -191,7 +191,7 @@ training_args = TrainingArguments(
     per_device_train_batch_size=1,  # CPU版は必ず1
     gradient_accumulation_steps=1,
     warmup_steps=1,
-    max_steps=100,  # トレーニングステップ数
+    max_steps=1000, # トレーニングステップ数
     learning_rate=2e-4,
     fp16=False,  # CPU版は float32 のみ
     bf16=False,
